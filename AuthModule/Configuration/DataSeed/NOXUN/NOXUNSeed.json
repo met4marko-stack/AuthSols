@@ -1,0 +1,34 @@
+{
+  "ProjectSettings": {
+    "Identifier": "NOXUN",
+    "SeedDataPath": "..\\Configuration\\DataSeed\\NOXUN\\NOXUNSeed.json"
+  },
+  "Users": [
+    {
+      "Username": "noxun",
+      "Email": "admin@noxun.com",
+      "Name": "Administrador",
+      "FatherName": "",
+      "MotherName": "",
+      "Ci": "0000000",
+      "Password": "noxun",
+      "Nationality": "Boliviana",
+      "Occupation": "Administrador",
+      "Roles": [
+        {
+          "Title": "Administrador",
+          "Name": "admin",
+          "Description": "Usuario con acceso total al sistema",
+          "Status": "Active",
+          "Icon": "admin_panel_settings",
+          "IsMenu": true,
+          "Path": "/admin",
+          "PermissionsRef": "*",
+          "Permissions": ["*"]
+        }
+      ]
+    }
+  ],
+  "Roles": [],
+  "Branches": []
+}

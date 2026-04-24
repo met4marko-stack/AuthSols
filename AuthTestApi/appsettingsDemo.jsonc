@@ -1,0 +1,16 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+  "ConnectionStrings": {
+    "SqlServerConnection": "server=localhost\\SQLEXPRESS;database=AuthDb6;TrustServerCertificate=True;Trusted_Connection=true"
+  },
+  "ProjectSettings": {
+    "Identifier": "NOXUN",
+    "EnableSeed": true
+  }
+}
