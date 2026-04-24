@@ -14,7 +14,7 @@ public static class AuthModuleExtensions
 {
     public static IServiceCollection AddAuthModuleSetup(this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddAuthModule(); 
+        services.AddAuthModule(configuration); 
 
         var connectionString = configuration.GetConnectionString("SqlServerConnection");
         services.AddDbContext<AuthDbContext>(opt =>
@@ -26,24 +26,6 @@ public static class AuthModuleExtensions
                 sqlOpts.CommandTimeout(60);
             });
         });
-
-        services.AddSingleton<TokenData>();
-
-        services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-            .AddJwtBearer(options =>
-            {
-                options.TokenValidationParameters = new TokenValidationParameters
-                {
-                    ValidateIssuer = true,
-                    ValidateAudience = true,
-                    ValidateLifetime = true,
-                    ValidateIssuerSigningKey = true,
-                    ValidIssuer = configuration["Token:Issuer"],
-                    ValidAudience = configuration["Token:Audience"],
-                    IssuerSigningKey = new SymmetricSecurityKey(
-                        Encoding.UTF8.GetBytes(configuration["Token:Key"]!))
-                };
-            });
 
         services.AddControllers()
             .AddApplicationPart(typeof(AuthModule.Controllers.AuthController).Assembly);

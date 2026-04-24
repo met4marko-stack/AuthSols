@@ -37,7 +37,30 @@ builder.Services.AddSwaggerGen(c =>
 });
 
 
-builder.Services.AddAuthModuleSetup(builder.Configuration);
+//builder.Services.AddAuthModuleSetup(builder.Configuration);
+builder.Services.AddAuthModule((IConfiguration)builder.Configuration);
+
+builder.Services.AddDbContext<AuthDbContext>((serviceProvider, options) =>
+{
+    // Obtenemos el Accessor que el Middleware llenará en cada petición
+    var tenantAccessor = serviceProvider.GetRequiredService<ITenantConnectionAccessor>();
+    var configuration = serviceProvider.GetRequiredService<IConfiguration>();
+
+    // Recuperamos la plantilla de conexión del appsettings.json (Nombre corregido)
+    string template = configuration.GetConnectionString("SqlServerConnection")
+        ?? throw new InvalidOperationException("No se encontró la cadena 'SqlServerConnection' en appsettings.");
+
+    if (tenantAccessor.HasTenant)
+    {
+        // REEMPLAZO DINÁMICO: Cambiamos {DatabaseName} por el nombre real recuperado de TrazoTenantDB
+        string connectionString = template.Replace("{DatabaseName}", tenantAccessor.DataBaseName);
+        options.UseSqlServer(connectionString);
+    }
+    else
+    {
+        options.UseSqlServer(template.Replace("{DatabaseName}", "AuthDefaultDB"));
+    }
+    });
 
 builder.Services.AddControllers();
 
@@ -52,7 +75,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.UseAuthentication(); 
+app.UseAuthentication();
+app.UseAuthTenantModule();
 app.UseAuthorization();
 
 app.MapControllers();
@@ -61,11 +85,11 @@ using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
 
-    var authContext = services.GetRequiredService<AuthDbContext>();
-    await authContext.Database.MigrateAsync();
+        var authContext = services.GetRequiredService<AuthDbContext>();
+        await authContext.Database.MigrateAsync();
 
-    var seedService = services.GetRequiredService<SeedDataService>();
-    await seedService.SeedAsync();
+        var seedService = services.GetRequiredService<SeedDataService>();
+        await seedService.SeedAsync();
 }
 
 

@@ -23,7 +23,6 @@ public class UserForDetailedDto
     public string Email { get; set; } = default!;
     public string Name { get; set; } = default!;
     public string RolName { get; set; } = default!;
-    public string TenantId { get; set; } = default!;
     public List<GetsystemRolDto> Menus { get; set; } = new();
 }
 
@@ -31,6 +30,7 @@ public class GetsystemRolDto
 {
     public int Id { get; set; }
     public string Name { get; set; } = default!;
+    // Cambiado para usar tu propiedad tipo string
     public string Permissions { get; set; } = default!; 
 }
 

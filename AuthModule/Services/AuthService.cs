@@ -46,7 +46,6 @@ public class AuthService : IAuthService
             Username = user.Username,
             Email = user.Email,
             Name = user.Name,
-            TenantId = tenantId, // SE MAPEA AQUÍ
             Menus = user.UserRoles.Select(ur => new GetsystemRolDto {
                 Id = ur.RolId,
                 Name = ur.Rol.Name,
@@ -54,7 +53,7 @@ public class AuthService : IAuthService
             }).ToList()
         };
 
-        return await AuthenticationData.AuthenticationDataUser(userDetails, _tokenData);
+        return await AuthenticationData.AuthenticationDataUser(userDetails, _tokenData, tenantId);
     }
 
     public async Task<bool> RegisterUser(UserForRegisterDto userDto)

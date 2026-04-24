@@ -8,13 +8,13 @@ namespace AuthModule.Services;
 
 public static class AuthenticationData
 {
-    public static async Task<AuthenticationDataDto> AuthenticationDataUser(UserForDetailedDto user, TokenData tokenData)
+    public static async Task<AuthenticationDataDto> AuthenticationDataUser(UserForDetailedDto user, TokenData tokenData, string tenantId)
     {
-        var token = GenerateJwtToken(user, tokenData);
+        var token = GenerateJwtToken(user, tokenData, tenantId);
         return new AuthenticationDataDto { Token = token, User = user };
     }
 
-    public static string GenerateJwtToken(UserForDetailedDto user, TokenData tokenData)
+    public static string GenerateJwtToken(UserForDetailedDto user, TokenData tokenData, string tenantId)
     {
         var tokenHandler = new JwtSecurityTokenHandler();
         var key = Encoding.ASCII.GetBytes(tokenData.Key);
@@ -22,7 +22,7 @@ public static class AuthenticationData
         var claims = new List<Claim> {
             new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
             new Claim(ClaimTypes.Name, user.Username),
-            new Claim("TenantId", user.TenantId)
+            new Claim("tenantId", tenantId)
         };
 
         foreach (var menu in user.Menus)
